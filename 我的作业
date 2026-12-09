@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM // 个人终端</title>
+    <style>
+        /* 引入科幻字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --bg-color: #050505;
+            --main-cyan: #00f3ff;
+            --main-pink: #ff00ea;
+            --main-yellow: #fcee0a;
+            --text-color: #e0e0e0;
+            --card-bg: rgba(10, 10, 10, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+            /* 赛博朋克网格背景 */
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+            position: relative;
+        }
+
+        /* 扫描线效果 */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 顶部 HUD 状态栏 */
+        .hud-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--main-cyan);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hud-header span {
+            animation: blink 2s infinite;
+        }
+
+        /* 故障风标题 */
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0 0 10px var(--main-cyan), 0 0 20px var(--main-cyan);
+            letter-spacing: 5px;
+        }
+
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--main-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--main-cyan);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        /* 终端打字机 */
+        .terminal {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-left: 4px solid var(--main-cyan);
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+            position: relative;
+        }
+
+        .terminal::before {
+            content: "TERMINAL_ACCESS //";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: var(--bg-color);
+            color: var(--main-cyan);
+            font-size: 12px;
+            padding: 0 5px;
+        }
+
+        .typewriter-text {
+            color: var(--main-yellow);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 16px;
+            background-color: var(--main-yellow);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+
+        /* 技能/兴趣卡片 */
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 0, 234, 0.3);
+            padding: 25px;
+            position: relative;
+            /* 赛博切角效果 */
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+            transition: all 0.3s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: var(--main-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .cyber-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--main-pink);
+            margin-bottom: 15px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .cyber-card p {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        /* 装饰性角标 */
+        .cyber-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--main-pink);
+        }
+
+        /* 联系方式区 */
+        .contact-section {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cyber-btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--main-cyan);
+            border: 2px solid var(--main-cyan);
+            padding: 12px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .cyber-btn:hover {
+            background: var(--main-cyan);
+            color: var(--bg-color);
+            box-shadow: 0 0 30px var(--main-cyan);
+        }
+
+        /* 动画定义 */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(62px, 9999px, 42px, 0); }
+            40% { clip: rect(16px, 9999px, 78px, 0); }
+            60% { clip: rect(58px, 9999px, 25px, 0); }
+            80% { clip: rect(98px, 9999px, 52px, 0); }
+            100% { clip: rect(44px, 9999px, 56px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(12px, 9999px, 55px, 0); }
+            40% { clip: rect(88px, 9999px, 30px, 0); }
+            60% { clip: rect(40px, 9999px, 70px, 0); }
+            80% { clip: rect(10px, 9999px, 90px, 0); }
+            100% { clip: rect(22px, 9999px, 14px, 0); }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            .glitch { font-size: 2.5rem; }
+            .container { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HUD 顶部栏 -->
+        <div class="hud-header">
+            <span>SYS_STATUS: ONLINE</span>
+            <span>NET_SEC: LEVEL 4</span>
+            <span id="clock">00:00:00</span>
+        </div>
+
+        <!-- 主标题 -->
+        <div class="title-wrapper">
+            <!-- 把 data-text 和标签里的文字换成你的名字/代号 -->
+            <h1 class="glitch" data-text="CYBER_WANG">CYBER_WANG</h1>
+        </div>
+
+        <!-- 终端介绍 -->
+        <div class="terminal">
+            <div class="typewriter-text" id="typing"></div><span class="cursor"></span>
+        </div>
+
+        <!-- 技能/模块卡片 -->
+        <div class="grid-section">
+            <div class="cyber-card">
+                <h3>[01] CODE_INJECTION</h3>
+                <p>精通 HTML5, CSS3, JavaScript。正在探索 React 与 Node.js 的底层逻辑。</p>
+            </div>
+            <div class="cyber-card">
+                <h3>[02] HARDWARE_UPGRADE</h3>
+                <p>热爱 PC 硬件 DIY，组装过三台水冷主机，对赛博朋克 2077 设定集有深度研究。</p>
+            </div>
+            <div class="cyber-card">
+                <h3>[03] NEURAL_NETWORK</h3>
+                <p>活跃于开源社区，热衷使用 AI 辅助编程（如 ChatGPT, GitHub Copilot）。</p>
+            </div>
+        </div>
+
+        <!-- 底部按钮 -->
+        <div class="contact-section">
+            <a href="https://github.com/wang359932914" class="cyber-btn" target="_blank">ESTABLISH_CONNECTION</a>
+        </div>
+    </div>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 1. 实时时钟
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. 打字机效果
+        const textToType = "> 正在建立安全连接...\n> 身份验证通过。\n> 欢迎访问我的赛博空间。我是一名前端开发者，也是一名赛博朋克爱好者。在这里，代码就是我的武器。";
+        const typingElement = document.getElementById('typing');
+        let charIndex = 0;
+
+        function typeText() {
+            if (charIndex < textToType.length) {
+                const char = textToType.charAt(charIndex);
+                if (char === '\n') {
+                    typingElement.innerHTML += '<br>';
+                } else {
+                    typingElement.innerHTML += char;
+                }
+                charIndex++;
+                setTimeout(typeText, 50); // 打字速度 (毫秒)
+            }
+        }
+        
+        // 页面加载完成后开始打字
+        window.onload = () => {
+            setTimeout(typeText, 1000);
+        };
+    </script>
+</body>
+</html>
